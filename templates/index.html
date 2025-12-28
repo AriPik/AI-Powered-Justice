@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAIWS - AI Legal Services</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="https://kit.fontawesome.com/70db074e24.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="main">
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo">LAIWS</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}"> Home</a></li>
+        <li><a href="{{ url_for('about') }}"> About</a></li>
+        <li><a href="{{ url_for('models') }}">Models</a></li>
+      </ul>
+      <button class="start-btn"><a href="{{ url_for('models') }}"> Get started</a></button>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title showAnimation">AI power justice: A path to a more efficient legal system in india</h1>
+        <p class="hero-text showAnimation">Advanced AI solutions for legal professionals, law firms, and researchers.</p>
+        <button class="start-btn"><a href="{{ url_for('models') }}"> Get started</a></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="showAnimation">How AI is Transforming Legal Services</h2>
+    <div class="features-container">
+      <div class="feature-card left">
+        <div class="feature-text">
+          <h3>Legal Research</h3>
+          <p>find relevant case laws, legal precedents, and statutes with AI-powered search.
+     Access vast legal databases with AI-driven insights, ensuring faster and more accurate legal research.
+     Stay updated with the latest changes in laws and regulations effortlessly.</p>
+        </div>
+        <img src="{{ url_for('static', filename='images/legal_search.png') }}" alt="Legal Research">
+      </div>
+
+      <div class="feature-card right">
+        <div class="feature-text">
+          <h3>Document Summarization</h3>
+          <p>Quickly extract key insights from lengthy legal documents, contracts, and case files.
+       AI-powered summarization helps lawyers and professionals save time by generating concise and structured summaries.
+       Improve efficiency by focusing on critical information without manually scanning large volumes of text.</p>
+        </div>
+        <img class="document_summarizer" src="{{ url_for('static', filename='images/document_summary.png') }}" alt="Document Summarization">
+      </div>
+
+      <div class="feature-card left">
+        <div class="feature-text">
+          <h3>Litigation Prediction</h3>
+          <p>Use AI-powered analysis to predict case outcomes based on historical legal data and case trends.
+       Gain insights into potential legal risks and strengths to develop a more effective litigation strategy.
+       Enhance decision-making with data-driven predictions, helping lawyers prepare for court proceedings with greater confidence.</p>
+        </div>
+        <img src="{{ url_for('static', filename='images/litigation_prediction.png') }}" alt="Litigation Prediction">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 LAIWS. All Rights Reserved.</p>
+  </footer>
+
+  <!-- The spotlight element -->
+  <div class="cursor-light"></div>
+
+  <!-- JavaScript for Scroll & Mouse Effects -->
+  <script>
+    // Hero scroll effect: scale up and fade out as you scroll
+    window.addEventListener('scroll', () => {
+      const heroContent = document.querySelector('.hero-content');
+      const scrollY = window.scrollY;
+      // Increase scale and move content upward with scroll; adjust factors as needed
+      let scale = 1 + scrollY / 1000;
+      let opacity = Math.max(1 - scrollY / 300, 0);
+      heroContent.style.transform = `scale(${scale}) translateY(-${scrollY}px)`;
+      heroContent.style.opacity = opacity;
+    });
+
+    // Intersection Observer to animate feature cards on scroll
+    const observerOptions = {
+      threshold: 0.3
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList.contains('left')) {
+            entry.target.classList.add('animate-left');
+          }
+          if (entry.target.classList.contains('right')) {
+            entry.target.classList.add('animate-right');
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // Cursor spotlight effect: follow the mouse
+    const cursorLight = document.querySelector('.cursor-light');
+
+    document.addEventListener('mousemove', (e) => {
+      // Update the position of the spotlight element
+      cursorLight.style.left = `${e.clientX}px`;
+      cursorLight.style.top = `${e.clientY}px`;
+    });
+
+  </script>
+</body>
+</html>

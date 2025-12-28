@@ -1,0 +1,273 @@
+/* General Styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #222;
+    text-align: center;
+}
+
+/* Animation for navbar coming from top */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: #E8E8E8;
+    animation: slideDown 0.7s ease-out forwards;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #E8E8E8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #E8E8E8;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffb400;
+}
+
+.start-btn {
+    color: #E8E8E8;
+    background: #256BEE;
+    border: 1px solid white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.start-btn a {
+    text-decoration: none;
+    color: #E8E8E8;
+}
+
+.start-btn:hover {
+    background-color: #6EACDA;
+}
+
+/* Main Section with background image */
+.main {
+    background:
+        linear-gradient(to right, rgba(2, 21, 38, 0.8), rgba(2, 21, 38, 0.8)),  /* Solid overlay with transparency */
+        linear-gradient(to right, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.3)),
+        url("../images/hero.png") no-repeat center center/cover;
+    position: relative;
+}
+
+
+/* Hero Section */
+.hero {
+    width: 100%;
+    height:100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #E8E8E8;
+    max-width: 50rem;
+    margin-bottom:10rem;
+    /* Initial animation: fade and scale in from center */
+    animation: heroAppear 0.7s ease-out forwards;
+}
+
+/* Animation for hero content appearing from the middle */
+@keyframes heroAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.hero-text {
+    font-size: 18px;
+    margin-bottom: 2rem;
+}
+
+.hero-btn {
+    background-color: #03346E;
+    color: #E8E8E8;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: #6EACDA;
+}
+
+/* Features Section */
+.features {
+    text-align: center;
+    padding: 50px 20px 60px 20px;
+    /*background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJavAG3ZcnwUE6e71p-1Jlaz295hPNo1C3CCmoKq-GvNmMUIUSZF2AIkINWUGTsG8q2UM&usqp=CAU') no-repeat center center/cover;
+    */
+    background: #021526;
+    color: #E8E8E8;
+}
+
+.features h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Feature Cards */
+.features-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    max-width: 900px;
+    padding: 20px;
+
+    border-radius: 10px;
+    box-shadow: 6px 4px 10px rgba(255, 255, 255, 0.2);
+    color: #E8E8E8;
+}
+
+
+.feature-card img {
+    width: 25rem;
+    height: 25rem;
+    border-radius:1rem;
+}
+.document_summarizer{
+
+}
+
+.feature-card.left {
+    flex-direction: row;
+}
+
+.feature-card.right {
+    flex-direction: row-reverse;
+}
+
+.feature-text {
+    width: 400px;
+    text-align: justify;
+    padding: 10px;
+    display:flex;
+    flex-direction:column;
+}
+
+.feature-text h3{
+    font-size:2rem;
+}
+
+
+.feature-card.right .feature-text {
+    margin-left: 5rem;
+}
+
+/* Animations for feature cards sliding in */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Classes added by JS on scroll */
+.feature-card.animate-left {
+    animation: slideInLeft 0.7s ease-out forwards;
+}
+.feature-card.animate-right {
+    animation: slideInRight 0.7s ease-out forwards;
+}
+
+/* Footer */
+footer {
+    padding: 15px;
+    background:#021526;
+    color: #E8E8E8;
+    font-size: 14px;
+}
+
+
+
+/* Cursor light effect */
+.cursor-light {
+  position: fixed;
+  pointer-events: none;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 30%);
+  mix-blend-mode: screen; /* Using 'screen' can enhance brightness */
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+}

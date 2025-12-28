@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Models</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/models.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">LAIWS</div>
+        <ul>
+            <li><a href="{{ url_for('home') }}"> Home</a></li>
+            <li><a href="{{ url_for('about') }}"> About</a></li>
+            <li><a href="{{ url_for('models') }}">Models</a></li>
+        </ul>
+    </nav>
+
+
+    <section class="model-main">
+        <div class="main-header">
+            <h1>Explore our Models</h1>
+            <p>Explore the latest legal Models </p>
+        </div>
+        <div class="main">
+            <div class="card" id="chat-with-documents">
+                <h3 class="card-title">Chat with Documents</h3>
+                <img class="card-img" src="{{ url_for('static', filename='images/document-icon.png') }}" alt="Chat With Documents">
+                <a href="#"><button class="card-btn">Check It</button></a>
+            </div>
+            <div class="card highlight" id="ai-chatbot">
+                <h3 class="card-title">AI ChatBot</h3>
+                <img class="card-img" src="{{ url_for('static', filename='images/chat-removebg-preview.png') }}" alt="chat-bot">
+
+                <a href="#"><button class="card-btn">Check It</button></a>
+            </div>
+            <div class="card" id="ai-bot">
+                <h3 class="card-title">AI Bot</h3>
+                <img class="card-img" src="{{ url_for('static', filename='images/2003266-removebg-preview.png') }}" alt="Ai bot">
+                <a href="https://shorturl.at/RqV8K" target="_parent"><button class="card-btn">Check It</button></a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // x position within the card
+                    const y = e.clientY - rect.top;  // y position within the card
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const deltaX = (x - centerX) / 10; // Adjust shadow X offset
+                    const deltaY = (y - centerY) / 10; // Adjust shadow Y offset
+
+                    card.style.boxShadow = `${deltaX}px ${deltaY}px 10px 2px white`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.boxShadow = '0 4px 5px 2px white'; // Reset to original shadow
+                });
+            });
+        });
+    </script>
+</body>
+</html>
